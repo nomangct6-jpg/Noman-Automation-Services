@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>automation world</title>
+    <meta
+      name="description"
+      content="A modern startup landing page built with HTML, CSS, and JavaScript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Automation World home">
+          <span class="brand-icon" aria-hidden="true">A</span>
+          <span>Automation World</span>
+        </a>
+        <nav class="nav">
+          <a href="#home">Home</a>
+          <a href="#product">Product</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="power-calculator.html">Power calculator</a>
+         </nav>
+      </header>
+      
+
+      <main class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Smart workflows for modern businesses</p>
+          <h1>Automation that makes every task feel simple.</h1>
+          <p class="hero-description">
+            Introduce your product, save valuable time, and give your team a clear
+            way to manage work from one easy workspace.
+          </p>
+          <div class="button-group">
+            <a class="btn btn-primary" href="#product">Explore product</a>
+            <a class="btn" href="power-calculator.html">Try calculator</a>
+          </div>
+        </div>
+
+        <div class="product-preview" id="product" aria-label="Automation World product preview">
+          <div class="preview-header">
+            <span class="preview-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M12 2.5 21 7.6v8.8l-9 5.1-9-5.1V7.6l9-5.1Zm0 3.1L6.2 8.8l5.8 3.3 5.8-3.3L12 5.6Zm-6.5 5.2v4.4l5 2.8v-5.5l-5-1.7Zm13 0-5 1.7v5.5l5-2.8v-4.4Z" />
+              </svg>
+            </span>
+            <div>
+              <strong>Automation Center</strong>
+              <span>Live dashboard</span>
+            </div>
+            <span class="status-dot" aria-label="System online"></span>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-stat">
+              <span>Tasks completed</span>
+              <strong>128</strong>
+              <small>+24 this week</small>
+            </div>
+            <div class="preview-stat">
+              <span>Time saved</span>
+              <strong>18h</strong>
+              <small>+32% faster</small>
+            </div>
+          </div>
+          <div class="preview-list">
+            <div><span class="task-check">✓</span> Website workflow <b>Complete</b></div>
+            <div><span class="task-check">✓</span> Monthly report <b>Complete</b></div>
+            <div><span class="task-progress"></span> Customer setup <b>In progress</b></div>
+          </div>
+        </div>
+      </main>
+
+      <section class="product-intro" aria-labelledby="product-intro-title">
+        <div class="section-heading">
+          <p class="eyebrow">One product, two powerful tools</p>
+          <h2 id="product-intro-title">Built to organize and simplify your work.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">01</span>
+            <h3>Visual workflow builder</h3>
+            <p>Create clear, repeatable processes with a simple drag-and-drop workspace.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">02</span>
+            <h3>Smart performance insights</h3>
+            <p>Track progress, measure saved time, and see exactly how work improves.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chart-section card" id="graph" aria-labelledby="graph-title">
+        <h2 id="graph-title">Create a graph from your inputs</h2>
+        <p>Enter a label and a number to add a bar to the graph.</p>
+        <form class="chart-form" id="chart-form">
+          <div class="chart-field">
+            <label for="chart-label">Label</label>
+            <input id="chart-label" name="label" type="text" maxlength="30" required />
+          </div>
+          <div class="chart-field">
+            <label for="chart-value">Value</label>
+            <input id="chart-value" name="value" type="number" min="0" step="any" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Add to graph</button>
+        </form>
+        <p class="chart-message" id="chart-message" role="status" aria-live="polite">
+          Add a value to display your graph.
+        </p>
+        <div class="chart-wrap">
+          <canvas id="user-chart" role="img" aria-label="User-entered values graph">
+            Your browser does not support canvas graphs.
+          </canvas>
+        </div>
+        <ul class="chart-data" id="chart-data" aria-label="Values in the graph"></ul>
+        <button class="btn" id="clear-chart" type="button" disabled>Clear graph</button>
+      </section>
+
+      <section class="info-grid" id="about">
+        <div class="card">
+          <h2>About</h2>
+          <p>We build simple and clear websites for people and small businesses.</p>
+        </div>
+        <div class="card" id="information">
+          <h6>Information</h6>
+          <p>about your life</p>
+        </div>
+      </section>
+    </div>
+
+    <footer id="contact" class="footer">
+      <p>Contact: nomangct6@gmail.com</p>
+    </footer>
+    <img src="images/my-picture.jpg" alt="Describe what is in the picture" width="400" />
+    <script src="script.js"></script>
+  </body>
+</html>

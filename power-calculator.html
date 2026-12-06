@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate electrical real power in kilowatts and energy use in kilowatt-hours."
+    />
+    <title>Electric Power Calculator | MySite</title>
+    <link rel="stylesheet" href="power-calculator.css" />
+    <script src="power-calculator.js" defer></script>
+  </head>
+  <body>
+    <main class="calculator-page">
+      <header class="topbar">
+        <a class="brand" href="index.html">MySite</a>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+        </nav>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Electrical tools</p>
+        <h1 id="page-title">Electric power calculator</h1>
+        <p>Enter your voltage, power factor, current, and phase type to estimate power and energy use.</p>
+      </section>
+
+      <section class="calculator-card" aria-label="Power calculator">
+        <form id="power-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="voltage">Voltage</label>
+              <div class="input-with-unit">
+                <input id="voltage" name="voltage" type="number" min="0.001" step="any" value="230" required />
+                <span>V</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="current">Load current</label>
+              <div class="input-with-unit">
+                <input id="current" name="current" type="number" min="0" step="any" value="10" required />
+                <span>A</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="power-factor">Power factor</label>
+              <input
+                id="power-factor"
+                name="powerFactor"
+                type="number"
+                min="0"
+                max="1"
+                step="any"
+                value="0.8"
+                required
+              />
+              <small>Enter a value from 0 to 1.</small>
+            </div>
+
+            <div class="field">
+              <label for="phase-type">Load type</label>
+              <select id="phase-type" name="phaseType">
+                <option value="three-phase">Three-phase</option>
+                <option value="single-phase">Single-phase</option>
+              </select>
+            </div>
+
+            <div class="field field-hours">
+              <label for="hours">Operating time</label>
+              <div class="input-with-unit">
+                <input id="hours" name="hours" type="number" min="0" step="any" value="1" required />
+                <span>hours</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit">Calculate power</button>
+        </form>
+
+        <p class="message" id="calculator-message" role="status" aria-live="polite">
+          Enter your load details and calculate to see the results.
+        </p>
+
+        <section class="results" aria-labelledby="results-title" aria-live="polite">
+          <h2 id="results-title">Your results</h2>
+          <div class="result-grid">
+            <article class="result">
+              <span>Real power</span>
+              <strong id="power-result">—</strong>
+              <small>kW</small>
+            </article>
+            <article class="result">
+              <span>Energy in one hour</span>
+              <strong id="hourly-energy-result">—</strong>
+              <small>kWh</small>
+            </article>
+            <article class="result">
+              <span>Energy for operating time</span>
+              <strong id="total-energy-result">—</strong>
+              <small>kWh</small>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <aside class="formula-card">
+        <h2>Formula used</h2>
+        <p><strong>Three-phase:</strong> kW = √3 × voltage × current × power factor ÷ 1000</p>
+        <p><strong>Single-phase:</strong> kW = voltage × current × power factor ÷ 1000</p>
+        <p>Energy (kWh) = power (kW) × operating time (hours). Assumes a balanced three-phase load.</p>
+      </aside>
+    </main>
+  </body>
+</html>
