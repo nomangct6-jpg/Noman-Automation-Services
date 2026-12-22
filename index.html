@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>automation world</title>
+    <title>Noman Automation Services</title>
+    <link rel="canonical" href="https://www.nomanaution.com/" />
+    <meta property="og:url" content="https://www.nomanaution.com/" />
     <meta
       name="description"
-      content="A modern startup landing page built with HTML, CSS, and JavaScript."
+      content="Noman Automation Services helps homes and small businesses simplify everyday work with practical automation tools."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,17 +21,17 @@
   <body>
     <div class="page">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="Automation World home">
-          <span class="brand-icon" aria-hidden="true">A</span>
-          <span>Automation World</span>
+        <a class="brand" href="#home" aria-label="Noman Automation Services home">
+          <img src="logo.jpeg" alt="Noman Automation Services logo" />
+          <span class="brand-name">Noman Automation Services</span>
         </a>
         <nav class="nav">
-          <a href="#home">Home</a>
           <a href="#product">Product</a>
-          <a href="#about">About</a>
+          <a href="about.html">About</a>
           <a href="#contact">Contact</a>
           <a href="power-calculator.html">Power calculator</a>
-         </nav>
+          <a href="booking.html">Booking</a>
+          </nav>
       </header>
       
 
@@ -88,8 +90,8 @@
         <div class="feature-grid">
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">01</span>
-            <h3>Visual workflow builder</h3>
-            <p>Create clear, repeatable processes with a simple drag-and-drop workspace.</p>
+            <h3>Book workflow Plateform</h3>
+            <p>Create a new  clear, repeatable processes with a simple drag-and-drop workspace.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">02</span>
@@ -99,48 +101,29 @@
         </div>
       </section>
 
-      <section class="chart-section card" id="graph" aria-labelledby="graph-title">
-        <h2 id="graph-title">Create a graph from your inputs</h2>
-        <p>Enter a label and a number to add a bar to the graph.</p>
-        <form class="chart-form" id="chart-form">
-          <div class="chart-field">
-            <label for="chart-label">Label</label>
-            <input id="chart-label" name="label" type="text" maxlength="30" required />
-          </div>
-          <div class="chart-field">
-            <label for="chart-value">Value</label>
-            <input id="chart-value" name="value" type="number" min="0" step="any" required />
-          </div>
-          <button class="btn btn-primary" type="submit">Add to graph</button>
-        </form>
-        <p class="chart-message" id="chart-message" role="status" aria-live="polite">
-          Add a value to display your graph.
-        </p>
-        <div class="chart-wrap">
-          <canvas id="user-chart" role="img" aria-label="User-entered values graph">
-            Your browser does not support canvas graphs.
-          </canvas>
-        </div>
-        <ul class="chart-data" id="chart-data" aria-label="Values in the graph"></ul>
-        <button class="btn" id="clear-chart" type="button" disabled>Clear graph</button>
-      </section>
+     
 
       <section class="info-grid" id="about">
-        <div class="card">
+        <div class="card">o
           <h2>About</h2>
-          <p>We build simple and clear websites for people and small businesses.</p>
+          <p>We build practical automation tools that help homes and small businesses organize everyday work.</p>
+          <a class="btn" href="about.html">Read about our plans</a>
         </div>
         <div class="card" id="information">
-          <h6>Information</h6>
-          <p>about your life</p>
+          <h2>Information</h2>
+          <p>about your work flow</p>
+        </div>
+        <div class ="card" id ="more">
+          <h2>More</h2>
+          <p>more information about your plan</p>
         </div>
       </section>
     </div>
 
     <footer id="contact" class="footer">
       <p>Contact: nomangct6@gmail.com</p>
+      <p>Website: <a href="https://www.nomanaution.com/" target="_blank" rel="noopener noreferrer">www.Nomanaution.com</a></p>
     </footer>
-    <img src="images/my-picture.jpg" alt="Describe what is in the picture" width="400" />
     <script src="script.js"></script>
   </body>
 </html>
