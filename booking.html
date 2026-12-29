@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking | Automation World</title>
+    <meta
+      name="description"
+      content="Book a plan, track a project, or view active plans."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Noman Automation Services home">
+          <img src="logo.jpeg" alt="Noman Automation Services logo" />
+          <span>Noman Automation Services</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#product">Product</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="power-calculator.html">Power calculator</a>
+          <a class="active" href="booking.html">Booking</a>
+        </nav>
+      </header>
+
+      <main class="booking-page">
+        <form class="track-search" id="track-search" role="search">
+          <label for="track-id">Find a plan or project</label>
+          <div class="track-search-row">
+            <input
+              id="track-id"
+              name="track-id"
+              type="search"
+              placeholder="Enter Track ID, for example AW-1001"
+              autocomplete="off"
+              aria-describedby="track-result"
+            />
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+          <p id="track-result" class="track-result" aria-live="polite"></p>
+        </form>
+
+        <section class="booking-heading" aria-labelledby="booking-title">
+          <p class="eyebrow">Plan booking center</p>
+          <h1 id="booking-title">Choose what you need to do next.</h1>
+        </section>
+
+        <section class="booking-grid" aria-label="Booking options">
+          <article class="booking-card" id="book-plan">
+            <span class="booking-number">01</span>
+            <h2>Book Our Plan</h2>
+            <p>Reserve a workspace plan for your project and share your requirements.</p>
+            <a class="btn btn-primary" id="open-plan-registration" href="project-registration.html">
+              Open plan registration
+            </a>
+            <form
+              class="booking-form"
+              id="booking-form"
+              action="https://formspree.io/f/mjyrlpqv"
+              method="POST"
+            >
+              <label>
+                Project name
+                <input type="text" name="project-name" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" autocomplete="email" required />
+              </label>
+              <label>
+                Country
+                <input
+                  type="text"
+                  name="country"
+                  autocomplete="country-name"
+                  placeholder="For example, Pakistan"
+                  required
+                />
+              </label>
+              <label>
+                Phone number
+                <input type="tel" name="phone" autocomplete="tel" />
+              </label>
+              <label>
+                Plan
+                <select name="plan" required>
+                  <option value="">Choose a plan</option>
+                  <option>Starter Automation</option>
+                  <option>Business Automation</option>
+                  <option>Custom Automation</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select name="priority" required>
+                  <option value="">Choose a priority</option>
+                  <option value="Standard">Standard — flexible timing</option>
+                  <option value="High">High — needed soon</option>
+                  <option value="Urgent">Urgent — time-critical</option>
+                </select>
+              </label>
+              <label>
+                Preferred completion date
+                <input type="date" name="deadline" />
+              </label>
+              <label>
+                Project details
+                <textarea
+                  name="details"
+                  rows="4"
+                  placeholder="What would you like to automate? Include any important requirements."
+                  required
+                ></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Submit booking</button>
+              <p class="booking-message" id="booking-message" aria-live="polite"></p>
+              <p class="booking-note">
+                Your booking is submitted to the website server and assigned a Track ID.
+                If PHP backend hosting is unavailable, the browser may save a local fallback copy.
+              </p>
+            </form>
+          </article>
+
+          <article class="booking-card" id="track-project">
+            <span class="booking-number">02</span>
+            <h2>Track for Project</h2>
+            <p>Enter the Track ID above to check a project's current status.</p>
+            <button class="btn booking-action" type="button" id="focus-search">
+              Enter Track ID
+            </button>
+            <div class="project-status" id="project-status">
+              <span>Status</span>
+              <strong>Waiting for Track ID</strong>
+              <span>Message from our team</span>
+              <p id="project-reply" aria-live="polite">Enter a Track ID to check for a reply.</p>
+            </div>
+          </article>
+
+          <article class="booking-card" id="working-plans">
+            <span class="booking-number">03</span>
+            <h2>See Total Plans Working</h2>
+            <p>View the plans that are currently active and in progress.</p>
+            <div class="plan-total">
+              <strong>6</strong>
+              <span>active plans</span>
+            </div>
+            <ul class="plan-list">
+              <li><span>Starter Automation</span><b>2</b></li>
+              <li><span>Business Automation</span><b>3</b></li>
+              <li><span>Custom Automation</span><b>1</b></li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="saved-projects" id="saved-projects" aria-labelledby="saved-projects-title">
+          <div class="saved-projects-heading">
+            <div>
+              <p class="eyebrow">Local project records</p>
+              <h2 id="saved-projects-title">Registered projects</h2>
+            </div>
+            <div class="saved-project-actions">
+              <button class="btn" type="button" id="download-projects">Download JSON</button>
+              <button class="btn" type="button" id="clear-projects">Clear saved records</button>
+            </div>
+          </div>
+          <p class="saved-project-message" id="saved-project-message" aria-live="polite"></p>
+          <div class="saved-project-table-wrap">
+            <table class="saved-project-table">
+              <thead>
+                <tr>
+                  <th>Track ID</th>
+                  <th>Client</th>
+                  <th>Project</th>
+                  <th>Feedback</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="saved-projects-body">
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="contact" class="footer">
+      <p>Contact: nomangct6@gmail.com</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
