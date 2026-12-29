@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calculator-page {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.topbar {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dfe5ef;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.topbar nav a {
+  padding: 9px 14px;
+  border: 1px solid #d4dce8;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.intro {
+  padding: 50px 0 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #087f72;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.intro > p:last-child {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: #596579;
+  line-height: 1.6;
+}
+
+.calculator-card,
+.formula-card {
+  border: 1px solid #e0e6ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(28 43 70 / 7%);
+}
+
+.calculator-card {
+  padding: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #cbd4e1;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.input-with-unit {
+  position: relative;
+}
+
+.input-with-unit input {
+  padding-right: 64px;
+}
+
+.input-with-unit span {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  color: #667085;
+  transform: translateY(-50%);
+}
+
+.field small {
+  color: #667085;
+}
+
+button {
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #087f72;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #06685e;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #52c7b5;
+  outline-offset: 2px;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 18px 0;
+  color: #596579;
+}
+
+.message.error {
+  color: #b42318;
+}
+
+.results {
+  padding-top: 22px;
+  border-top: 1px solid #e7ebf1;
+}
+
+.results h2,
+.formula-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.result {
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f2f8f7;
+}
+
+.result span,
+.result small {
+  color: #596579;
+}
+
+.result strong {
+  overflow-wrap: anywhere;
+  color: #087f72;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+}
+
+.formula-card {
+  margin-top: 20px;
+  padding: 24px 28px;
+  box-shadow: none;
+}
+
+.formula-card p {
+  margin: 10px 0 0;
+  color: #596579;
+  line-height: 1.6;
+}
+
+.formula-card p:last-child {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .calculator-page {
+    width: min(100% - 28px, 920px);
+  }
+
+  .intro {
+    padding-top: 36px;
+  }
+
+  .calculator-card {
+    padding: 20px;
+  }
+
+  .form-grid,
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result {
+    min-height: 106px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .formula-card {
+    padding: 20px;
+  }
+}
+
+    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate electrical real power in kilowatts and energy use in kilowatt-hours."
+    />
+    <title>Electric Power Calculator | MySite</title>
+    
+    
+  </head>
+  <body>
+    <main class="calculator-page">
+      <header class="topbar">
+        <a class="brand" href="index-share.html">MySite</a>
+        <nav aria-label="Main navigation">
+          <a href="index-share.html">Home</a>
+        </nav>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Electrical tools</p>
+        <h1 id="page-title">Electric power calculator</h1>
+        <p>Enter your voltage, power factor, current, and phase type to estimate power and energy use.</p>
+      </section>
+
+      <section class="calculator-card" aria-label="Power calculator">
+        <form id="power-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="voltage">Voltage</label>
+              <div class="input-with-unit">
+                <input id="voltage" name="voltage" type="number" min="0.001" step="any" value="230" required />
+                <span>V</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="current">Load current</label>
+              <div class="input-with-unit">
+                <input id="current" name="current" type="number" min="0" step="any" value="10" required />
+                <span>A</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="power-factor">Power factor</label>
+              <input
+                id="power-factor"
+                name="powerFactor"
+                type="number"
+                min="0"
+                max="1"
+                step="any"
+                value="0.8"
+                required
+              />
+              <small>Enter a value from 0 to 1.</small>
+            </div>
+
+            <div class="field">
+              <label for="phase-type">Load type</label>
+              <select id="phase-type" name="phaseType">
+                <option value="three-phase">Three-phase</option>
+                <option value="single-phase">Single-phase</option>
+              </select>
+            </div>
+
+            <div class="field field-hours">
+              <label for="hours">Operating time</label>
+              <div class="input-with-unit">
+                <input id="hours" name="hours" type="number" min="0" step="any" value="1" required />
+                <span>hours</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit">Calculate power</button>
+        </form>
+
+        <p class="message" id="calculator-message" role="status" aria-live="polite">
+          Enter your load details and calculate to see the results.
+        </p>
+
+        <section class="results" aria-labelledby="results-title" aria-live="polite">
+          <h2 id="results-title">Your results</h2>
+          <div class="result-grid">
+            <article class="result">
+              <span>Real power</span>
+              <strong id="power-result">—</strong>
+              <small>kW</small>
+            </article>
+            <article class="result">
+              <span>Energy in one hour</span>
+              <strong id="hourly-energy-result">—</strong>
+              <small>kWh</small>
+            </article>
+            <article class="result">
+              <span>Energy for operating time</span>
+              <strong id="total-energy-result">—</strong>
+              <small>kWh</small>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <aside class="formula-card">
+        <h2>Formula used</h2>
+        <p><strong>Three-phase:</strong> kW = √3 × voltage × current × power factor ÷ 1000</p>
+        <p><strong>Single-phase:</strong> kW = voltage × current × power factor ÷ 1000</p>
+        <p>Energy (kWh) = power (kW) × operating time (hours). Assumes a balanced three-phase load.</p>
+      </aside>
+    </main>
+      <script>
+const powerForm = document.getElementById('power-form');
+
+if (powerForm) {
+  const voltageInput = document.getElementById('voltage');
+  const currentInput = document.getElementById('current');
+  const powerFactorInput = document.getElementById('power-factor');
+  const phaseTypeInput = document.getElementById('phase-type');
+  const hoursInput = document.getElementById('hours');
+  const message = document.getElementById('calculator-message');
+  const powerResult = document.getElementById('power-result');
+  const hourlyEnergyResult = document.getElementById('hourly-energy-result');
+  const totalEnergyResult = document.getElementById('total-energy-result');
+
+  powerForm.addEventListener(
+    'invalid',
+    () => {
+      message.textContent = 'Please correct the highlighted values before calculating.';
+      message.classList.add('error');
+    },
+    true
+  );
+
+  powerForm.addEventListener('input', () => {
+    powerResult.textContent = '—';
+    hourlyEnergyResult.textContent = '—';
+    totalEnergyResult.textContent = '—';
+    message.textContent = 'Values changed. Calculate again to update the results.';
+    message.classList.remove('error');
+  });
+
+  powerForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!powerForm.reportValidity()) {
+      return;
+    }
+
+    const voltage = Number(voltageInput.value);
+    const current = Number(currentInput.value);
+    const powerFactor = Number(powerFactorInput.value);
+    const hours = Number(hoursInput.value);
+    const phaseMultiplier = phaseTypeInput.value === 'three-phase' ? Math.sqrt(3) : 1;
+    const powerKw = (phaseMultiplier * voltage * current * powerFactor) / 1000;
+    const energyForOneHour = powerKw;
+    const totalEnergy = powerKw * hours;
+
+    if (![powerKw, energyForOneHour, totalEnergy].every(Number.isFinite)) {
+      message.textContent = 'These values are too large to calculate. Please enter smaller values.';
+      message.classList.add('error');
+      return;
+    }
+
+    const format = (value) =>
+      value.toLocaleString(undefined, {
+        maximumFractionDigits: 3,
+      });
+
+    powerResult.textContent = format(powerKw);
+    hourlyEnergyResult.textContent = format(energyForOneHour);
+    totalEnergyResult.textContent = format(totalEnergy);
+    message.textContent = 'Calculation complete.';
+    message.classList.remove('error');
+  });
+}
+
+    </script>
+  </body>
+</html>
+

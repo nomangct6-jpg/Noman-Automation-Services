@@ -72,9 +72,24 @@ try {
 
         $records = readRecords($databaseFile);
         $record = $input;
-        $record['trackId'] = generateTrackId($records);
+        $requestedTrackId = strtoupper(trim((string) ($input['trackId'] ?? '')));
+        if ($requestedTrackId !== '' && !preg_match('/^AW-[A-Z0-9-]{6,40}$/D', $requestedTrackId)) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Invalid Track ID.']);
+            exit;
+        }
+        foreach ($records as $existingRecord) {
+            if (($existingRecord['trackId'] ?? '') === $requestedTrackId && $requestedTrackId !== '') {
+                http_response_code(409);
+                echo json_encode(['success' => false, 'message' => 'Track ID already exists.']);
+                exit;
+            }
+        }
+
+        $record['trackId'] = $requestedTrackId !== '' ? $requestedTrackId : generateTrackId($records);
         $record['projectName'] = trim((string) $record['projectName']);
         $record['status'] = 'Submitted — awaiting contact';
+        $record['replyMessage'] = '';
         $record['createdAt'] = gmdate('c');
 
         if (isset($record['photoIdData']) && is_string($record['photoIdData'])) {

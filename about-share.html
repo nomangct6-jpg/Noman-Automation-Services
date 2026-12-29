@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+ a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 12px;
+}
+
+.brand img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 180px;
+}
+
+.nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: center;
+  gap: 56px;
+  min-height: 520px;
+  padding: 70px 0 60px;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 650px;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: #4b5563;
+  margin: 22px 0 0;
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.button-group {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.product-preview {
+  padding: 20px;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff 0%, #edf5ff 100%);
+  box-shadow: 0 24px 60px rgba(37, 99, 235, 0.14);
+  transform: rotate(1deg);
+}
+
+.preview-header,
+.preview-grid,
+.preview-list div {
+  display: flex;
+  align-items: center;
+}
+
+.preview-header {
+  gap: 12px;
+  padding: 4px 4px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.preview-header div {
+  display: grid;
+  gap: 3px;
+}
+
+.preview-header div span {
+  color: #6b7280;
+  font-size: 0.78rem;
+}
+
+.preview-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #fff;
+}
+
+.preview-icon svg {
+  width: 25px;
+  fill: currentColor;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 5px #dcfce7;
+}
+
+.preview-grid {
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.preview-stat {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.preview-stat span,
+.preview-stat small {
+  color: #6b7280;
+  font-size: 0.78rem;
+}
+
+.preview-stat strong {
+  font-size: 1.7rem;
+}
+
+.preview-stat small {
+  color: #16a34a;
+}
+
+.preview-list {
+  display: grid;
+  gap: 8px;
+}
+
+.preview-list div {
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 0.85rem;
+}
+
+.preview-list b {
+  margin-left: auto;
+  color: #6b7280;
+  font-size: 0.72rem;
+}
+
+.task-check,
+.task-progress {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.task-progress {
+  border: 5px solid #dbeafe;
+  border-right-color: #2563eb;
+  background: transparent;
+}
+
+.product-intro {
+  padding: 50px 0 30px;
+}
+
+.section-heading {
+  max-width: 620px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.04em;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.feature-card h3 {
+  margin: 58px 0 10px;
+  font-size: 1.35rem;
+}
+
+.feature-card p {
+  max-width: 420px;
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+.feature-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card p {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.chart-section {
+  margin-top: 30px;
+}
+
+.chart-section > p {
+  margin-bottom: 20px;
+}
+
+.chart-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.chart-field {
+  display: grid;
+  gap: 6px;
+}
+
+.chart-field label {
+  font-weight: 600;
+}
+
+.chart-field input {
+  min-width: 180px;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.chart-form button,
+.chart-section button {
+  cursor: pointer;
+}
+
+.chart-section button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chart-message {
+  min-height: 1.5em;
+  margin: 18px 0 8px;
+}
+
+.chart-wrap {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.chart-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.chart-data {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  padding-left: 20px;
+  color: #4b5563;
+}
+
+.chart-data:empty {
+  display: none;
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  background: #111827;
+  color: white;
+  margin-top: 30px;
+}
+
+.footer p {
+  margin: 6px 0;
+}
+
+.footer a {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nav a.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.booking-page {
+  padding: 36px 0 50px;
+}
+
+.track-search {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  padding: 18px;
+  border: 1px solid #dbe4f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.08);
+}
+
+.track-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.track-search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.track-search input {
+  min-width: 0;
+  flex: 1;
+  padding: 13px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.track-search button {
+  cursor: pointer;
+}
+
+.track-result {
+  min-height: 21px;
+  margin: 10px 2px 0;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.booking-heading {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+
+.booking-heading h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.booking-card {
+  position: relative;
+  min-height: 390px;
+  padding: 26px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.booking-card:first-child {
+  border-top: 5px solid #2563eb;
+}
+
+.booking-card:nth-child(2) {
+  border-top: 5px solid #16a34a;
+}
+
+.booking-card:nth-child(3) {
+  border-top: 5px solid #7c3aed;
+}
+
+.booking-number {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.booking-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+}
+
+.booking-card > p {
+  min-height: 54px;
+  margin: 0 0 20px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.booking-form {
+  display: grid;
+  gap: 12px;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.booking-form button {
+  cursor: pointer;
+}
+
+#open-plan-registration {
+  margin-bottom: 14px;
+}
+
+.registration-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.registration-heading {
+  margin-bottom: 28px;
+}
+
+.registration-heading h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.registration-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.registration-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.registration-form input,
+.registration-form select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.registration-form button,
+.registration-message {
+  grid-column: 1 / -1;
+}
+
+.registration-form button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.registration-message {
+  min-height: 20px;
+  margin: 0;
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.booking-message {
+  min-height: 20px;
+  margin: 0;
+  color: #16a34a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.booking-note {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.booking-action {
+  cursor: pointer;
+  margin-bottom: 22px;
+}
+
+.project-status {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.project-status span {
+  color: #4b5563;
+  font-size: 0.8rem;
+}
+
+.plan-total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+
+.plan-total strong {
+  color: #7c3aed;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.plan-total span {
+  color: #4b5563;
+  font-weight: 700;
+}
+
+.plan-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.plan-list b {
+  color: #7c3aed;
+}
+
+.about-page {
+  padding: 48px 0 24px;
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.about-copy h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.about-copy > p:not(.eyebrow) {
+  margin: 20px 0 26px;
+  color: #4b5563;
+  line-height: 1.75;
+}
+
+.about-photo {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(37, 99, 235, 0.12);
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.about-photo figcaption {
+  padding: 12px 16px;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.about-roadmap {
+  padding: 72px 0 30px;
+}
+
+.about-roadmap h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.roadmap-intro {
+  max-width: 680px;
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav a {
+    flex: 1;
+    text-align: center;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 52px 0 40px;
+  }
+
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .chart-field,
+  .chart-field input,
+  .chart-form button {
+    width: 100%;
+  }
+
+  .track-search-row {
+    flex-direction: column;
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-form {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-form button,
+  .registration-message {
+    grid-column: 1;
+  }
+
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-roadmap {
+    padding-top: 52px;
+  }
+}
+
+    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn about NOMAN Automation Services and our plans to make everyday work simpler."
+    />
+    <title>About | NOMAN Automation Services</title>
+    
+    
+    
+    
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="index-share.html" aria-label="NOMAN Automation services home">
+          <span class="brand-icon" aria-hidden="true">A</span>
+          <span>NOMAN Automation services</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index-share.html">Home</a>
+          <a href="index-share.html#product">Product</a>
+          <a class="active" href="about-share.html" aria-current="page">About</a>
+          <a href="index-share.html#contact">Contact</a>
+          <a href="power-calculator-share.html">Power calculator</a>
+          <a href="booking-share.html">Booking</a>
+        </nav>
+      </header>
+
+      <main class="about-page">
+        <section class="about-hero" aria-labelledby="about-title">
+          <div class="about-copy">
+            <p class="eyebrow">Our purpose and what comes next</p>
+            <h1 id="about-title">Making everyday work easier, one workflow at a time.</h1>
+            <p>
+              NOMAN Automation Services is focused on helping households and small businesses
+              spend less time repeating tasks and more time on the work that matters. We aim to
+              make useful technology feel clear, approachable, and practical for everyone.
+            </p>
+            <a class="btn btn-primary" href="booking-share.html">Let’s plan a workflow</a>
+          </div>
+          <figure class="about-photo">
+            <img
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+              alt="A team working together around a table with a laptop"
+              width="1200"
+              height="800"
+            />
+            <figcaption>Good systems start with people working together.</figcaption>
+          </figure>
+        </section>
+
+        <section class="about-roadmap" aria-labelledby="roadmap-title">
+          <p class="eyebrow">Our future plans</p>
+          <h2 id="roadmap-title">A thoughtful roadmap for better work</h2>
+          <p class="roadmap-intro">
+            We plan to keep improving our tools around the needs of the people who use them.
+            Our next steps are to make everyday processes easier to organize, follow, and improve.
+          </p>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">01</span>
+              <h3>Simpler workflows</h3>
+              <p>
+                Make it easier to turn common tasks into clear, repeatable steps that save time
+                and reduce missed details.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">02</span>
+              <h3>Clearer progress</h3>
+              <p>
+                Improve booking and project tracking so customers can understand what is
+                happening and what comes next.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">03</span>
+              <h3>Useful insights</h3>
+              <p>
+                Build practical reports that show where time is going and help teams make
+                informed improvements.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">04</span>
+              <h3>Built with feedback</h3>
+              <p>
+                Listen to customers, learn from real workflows, and develop reliable features
+                that solve everyday problems.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="contact" class="footer">
+      <p>Contact: <a href="mailto:nomangct6@gmail.com">nomangct6@gmail.com</a></p>
+    </footer>
+  </body>
+</html>
+

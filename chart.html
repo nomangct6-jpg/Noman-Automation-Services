@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+</html>
+
+
+
+
+
+<section class="chart-section card" id="graph" aria-labelledby="graph-title">
+        <h2 id="graph-title">Create a graph from your inputs</h2>
+        <p>Enter a label and a number to add a bar to the graph.</p>
+        <form class="chart-form" id="chart-form">
+          <div class="chart-field">
+            <label for="chart-label">Label</label>
+            <input id="chart-label" name="label" type="text" maxlength="30" required />
+          </div>
+          <div class="chart-field">
+            <label for="chart-value">Value</label>
+            <input id="chart-value" name="value" type="number" min="0" step="any" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Add to graph</button>
+        </form>
+        <p class="chart-message" id="chart-message" role="status" aria-live="polite">
+          Add a value to display your graph.
+        </p>
+        <div class="chart-wrap">
+          <canvas id="user-chart" role="img" aria-label="User-entered values graph">
+            Your browser does not support canvas graphs.
+          </canvas>
+        </div>
+        <ul class="chart-data" id="chart-data" aria-label="Values in the graph"></ul>
+        <button class="btn" id="clear-chart" type="button" disabled>Clear graph</button>
+      </section>
