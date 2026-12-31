@@ -32,6 +32,7 @@
           <a href="#contact">Contact</a>
           <a href="power-calculator.html">Power calculator</a>
           <a href="booking.html">Booking</a>
+          <a href="#track-project">Track project</a>
           <a href="project-registration.html">Register project</a>
           </nav>
       </header>
@@ -103,7 +104,34 @@
         </div>
       </section>
 
-     
+      <section class="booking-page" id="track-project" aria-labelledby="track-project-title">
+        <div class="section-heading">
+          <p class="eyebrow">Project tracking</p>
+          <h2 id="track-project-title">Check your project status.</h2>
+        </div>
+        <form class="track-search" id="track-search" role="search">
+          <label for="track-id">Enter your Track ID</label>
+          <div class="track-search-row">
+            <input
+              id="track-id"
+              name="track-id"
+              type="search"
+              placeholder="For example, AW-123456ABCDEF"
+              autocomplete="off"
+              required
+              aria-describedby="track-result"
+            />
+            <button class="btn btn-primary" type="submit">Check status</button>
+          </div>
+          <p id="track-result" class="track-result" aria-live="polite"></p>
+          <div class="project-status" id="project-status">
+            <span>Status</span>
+            <strong>Waiting for Track ID</strong>
+            <span>Message from our team</span>
+            <p id="project-reply" aria-live="polite">Enter your Track ID to check for an update.</p>
+          </div>
+        </form>
+      </section>
 
       <section class="info-grid" id="about">
         <div class="card">o
