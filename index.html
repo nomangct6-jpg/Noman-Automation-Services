@@ -148,9 +148,37 @@
           <p>more information about your plan</p>
         </div>
       </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-title">Send us a message.</h2>
+        </div>
+        <form
+          id="form"
+          class="contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+        >
+          <input type="hidden" name="subject" value="New message from Noman Automation Services" />
+          <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label for="contact-name">Name</label>
+          <input id="contact-name" type="text" name="name" autocomplete="name" required />
+
+          <label for="contact-email">Email</label>
+          <input id="contact-email" type="email" name="email" autocomplete="email" required />
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+
+          <button class="btn btn-primary" type="submit">Submit</button>
+          <p class="contact-result" id="contact-result" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </div>
 
-    <footer id="contact" class="footer">
+    <footer class="footer">
       <p>Contact: nomangct6@gmail.com</p>
       <p>Website: <a href="https://www.NomanAutomationServices.com/" target="_blank" rel="noopener noreferrer">www.NomanAutomationServices.com</a></p>
     </footer>
