@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Registration | Noman Automation Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Noman Automation Services home">
+          <img src="logo.jpeg" alt="Noman Automation Services logo" />
+          <span class="brand-name">Noman Automation Services</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="booking.html" class="active">Booking</a>
+        </nav>
+      </header>
+
+      <main class="registration-page">
+        <section class="registration-heading">
+          <p class="eyebrow">Project registration</p>
+          <h1>Tell us about your project.</h1>
+        </section>
+
+        <form
+          class="registration-form"
+          id="project-registration-form"
+          action="https://formspree.io/f/mjyrlpqv"
+          method="POST"
+        >
+          <label>
+            Client Name
+            <input type="text" name="client-name" required autocomplete="name" />
+          </label>
+
+          <label>
+            Project Name
+            <input type="text" name="project-name" required />
+          </label>
+
+          <label>
+            Project Type
+            <select name="project-type" required>
+              <option value="">Choose project type</option>
+              <option value="Industrial">Industrial</option>
+              <option value="Domestic">Domestic</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Institutional">Institutional</option>
+            </select>
+          </label>
+
+          <label>
+            Project related
+            <select name="project-related" required>
+              <option value="">Choose project category</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Plumber work">Plumber work</option>
+              <option value="Civil work">Civil work</option>
+            </select>
+          </label>
+
+          <label>
+            Time for finishing
+            <input type="date" name="finishing-time" required />
+          </label>
+
+          <label>
+            Lift time
+            <input type="text" name="lift-time" placeholder="Example: 5 years" required />
+          </label>
+
+          <label>
+            E-mail
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+
+          <label>
+            Mobile number
+            <input type="tel" name="mobile-number" required autocomplete="tel" />
+          </label>
+
+          <label>
+            WhatsApp number
+            <input type="tel" name="whatsapp-number" autocomplete="tel" placeholder="Include country code" />
+          </label>
+
+          <label>
+            Project Information
+            <textarea name="project-details" rows="4" required placeholder="Describe the project, location, and requirements"></textarea>
+          </label>
+
+          <label>
+            Send Feedback Through
+            <select name="feedback-method" required>
+              <option value="">Choose feedback method</option>
+              <option value="Email">Email</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Photo ID">Photo ID</option>
+              <option value="Email and WhatsApp">Email and WhatsApp</option>
+            </select>
+          </label>
+
+          <label>
+            Client Photo ID
+            <input type="file" name="photo-id" accept="image/*" />
+          </label>
+
+          <button class="btn btn-primary" type="submit">Register project</button>
+          <p class="registration-message" id="project-registration-message" aria-live="polite"></p>
+          <div class="feedback-actions" id="feedback-actions" aria-label="Send feedback"></div>
+        </form>
+      </main>
+    </div>
+
+    <footer id="contact" class="footer">
+      <p>Contact: nomangct6@gmail.com</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
