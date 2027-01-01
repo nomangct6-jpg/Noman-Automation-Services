@@ -707,4 +707,46 @@ if (clearProjectsButton) {
   });
 }
 
+const contactForm = document.getElementById('form');
+
+if (contactForm) {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const contactResult = document.getElementById('contact-result');
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(contactForm);
+    formData.set('_subject', 'New message from Noman Automation Services');
+    formData.set('_replyto', String(formData.get('email') || ''));
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    contactResult.textContent = '';
+
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      });
+      const data = await response.json();
+
+      if (!response.ok || data.ok === false) {
+        throw new Error(data.message || 'Your message could not be sent.');
+      }
+
+      contactResult.textContent = 'Success! Your message has been sent.';
+      contactForm.reset();
+    } catch (error) {
+      contactResult.textContent =
+        error instanceof Error
+          ? `Error: ${error.message}`
+          : 'Something went wrong. Please try again.';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit';
+    }
+  });
+}
+
 renderSavedProjects();

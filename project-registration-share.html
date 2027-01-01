@@ -853,7 +853,17 @@ body {
           <h1>Tell us about your project.</h1>
         </section>
 
-        <form class="registration-form" id="project-registration-form">
+        <form
+          class="registration-form"
+          id="project-registration-form"
+          action="https://formspree.io/f/mjyrlpqv"
+          method="POST"
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="New project registration from Noman Automation Services"
+          />
           <label>
             Client Name
             <input type="text" name="client-name" required autocomplete="name" />
@@ -1161,47 +1171,74 @@ if (bookingForm && bookingMessage) {
 }
 
 if (projectRegistrationForm && projectRegistrationMessage) {
-  projectRegistrationForm.addEventListener('submit', (event) => {
+  projectRegistrationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const formData = new FormData(projectRegistrationForm);
     const clientName = String(formData.get('client-name')).trim();
+    const projectName = String(formData.get('project-category')).trim();
     const projectType = String(formData.get('project-type'));
     const projectRelated = String(formData.get('project-related'));
     const finishingTime = String(formData.get('finishing-time'));
     const liftTime = String(formData.get('lift-time')).trim();
     const email = String(formData.get('email')).trim();
     const mobileNumber = String(formData.get('mobile-number')).trim();
+    const trackId = `AW-${Date.now().toString(36).toUpperCase()}-${Math.random()
+      .toString(36)
+      .slice(2, 7)
+      .toUpperCase()}`;
+    const submitButton = projectRegistrationForm.querySelector('button[type="submit"]');
+
+    formData.set('_subject', `New project registration: ${projectName} (${trackId})`);
+    formData.set('_replyto', email);
+    formData.set('track-id', trackId);
+    submitButton.disabled = true;
+    projectRegistrationMessage.textContent = 'Sending your registration...';
 
     try {
-      const bookings = getSavedBookings();
-      let trackId;
-
-      do {
-        trackId = `AW-${Date.now().toString(36).toUpperCase()}-${Math.random()
-          .toString(36)
-          .slice(2, 6)
-          .toUpperCase()}`;
-      } while (bookings.some((booking) => booking.trackId === trackId));
-
-      bookings.push({
-        trackId,
-        projectName: `${projectRelated} project`,
-        clientName,
-        projectType,
-        projectRelated,
-        finishingTime,
-        liftTime,
-        email,
-        mobileNumber,
-        plan: 'Project Registration',
-        status: 'Saved in this browser — awaiting contact',
+      const response = await fetch('https://formspree.io/f/mjyrlpqv', {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
       });
-      localStorage.setItem(bookingStorageKey, JSON.stringify(bookings));
-      projectRegistrationMessage.textContent = `Thanks, ${clientName}. Your project was registered. Track ID: ${trackId}.`;
+      const result = await response.json();
+      if (!response.ok || result.ok === false) {
+        throw new Error(result.message || 'The registration could not be sent.');
+      }
+
+      try {
+        const apiResponse = await fetch('api.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            trackId,
+            clientName,
+            projectName,
+            projectType,
+            projectRelated,
+            finishingTime,
+            liftTime,
+            email,
+            mobileNumber,
+            plan: 'Project Registration',
+          }),
+        });
+        const apiResult = await apiResponse.json();
+        if (!apiResponse.ok) {
+          throw new Error(apiResult.message || 'Online tracking could not be saved.');
+        }
+        projectRegistrationMessage.textContent =
+          `Thanks, ${clientName}. Your registration was sent and saved for online tracking. Track ID: ${trackId}.`;
+      } catch {
+        projectRegistrationMessage.textContent =
+          `Thanks, ${clientName}. Your registration was sent, but online tracking could not be saved. Track ID: ${trackId}.`;
+      }
+
       projectRegistrationForm.reset();
     } catch {
       projectRegistrationMessage.textContent =
-        'We could not save your registration in this browser. Enable browser storage and try again.';
+        'We could not send your registration. Please check your connection and try again.';
+    } finally {
+      submitButton.disabled = false;
     }
   });
 }
