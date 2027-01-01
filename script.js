@@ -156,26 +156,6 @@ async function apiRequest(path = '', options = {}) {
   return result;
 }
 
-const formspreeEndpoint = 'https://formspree.io/f/mjyrlpqv';
-
-async function submitToFormspree(formData, subject, trackId) {
-  formData.set('_subject', subject);
-  formData.set('_replyto', String(formData.get('email') || ''));
-  formData.set('track-id', trackId);
-
-  const response = await fetch(formspreeEndpoint, {
-    method: 'POST',
-    body: formData,
-    headers: { Accept: 'application/json' },
-  });
-
-  if (!response.ok) {
-    throw new Error('Formspree submission failed.');
-  }
-
-  return response;
-}
-
 function createTrackId() {
   return `AW-${Date.now().toString(36).toUpperCase()}-${Math.random()
     .toString(36)
@@ -279,45 +259,14 @@ if (bookingForm && bookingMessage) {
     const priority = String(formData.get('priority'));
     const deadline = String(formData.get('deadline'));
     const details = String(formData.get('details')).trim();
-    const trackId = createTrackId();
-
-    try {
-      await submitToFormspree(
-        formData,
-        `New booking: ${projectName} (${trackId})`,
-        trackId
-      );
-      try {
-        await apiRequest('', {
-          method: 'POST',
-          body: JSON.stringify({
-            trackId,
-            projectName,
-            email,
-            plan,
-            country,
-            phone,
-            priority,
-            deadline,
-            details,
-          }),
-        });
-      } catch {
-        bookingMessage.textContent = `Thanks, ${projectName}. Your booking was sent, but online tracking could not be set up. Track ID: ${trackId}.`;
-        bookingForm.reset();
-        return;
-      }
-      bookingMessage.textContent = `Thanks, ${projectName}. Your booking was submitted successfully. Track ID: ${trackId}.`;
-      bookingForm.reset();
-      return;
-    } catch {
-      // Try the local PHP API, then browser storage, if Formspree is unavailable.
-    }
-
+    const submitButton = bookingForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    bookingMessage.textContent = 'Sending your booking...';
     try {
       const result = await apiRequest('', {
         method: 'POST',
         body: JSON.stringify({
+          type: 'booking',
           projectName,
           email,
           plan,
@@ -330,40 +279,13 @@ if (bookingForm && bookingMessage) {
       });
       bookingMessage.textContent = `Thanks, ${projectName}. Your booking was submitted. Track ID: ${result.record.trackId}.`;
       bookingForm.reset();
-      return;
-    } catch {
-      // The static fallback below keeps the page usable when PHP hosting is unavailable.
-    }
-
-    try {
-      const bookings = getSavedBookings();
-      let trackId;
-
-      do {
-        trackId = `AW-${Date.now().toString(36).toUpperCase()}-${Math.random()
-          .toString(36)
-          .slice(2, 6)
-          .toUpperCase()}`;
-      } while (bookings.some((booking) => booking.trackId === trackId));
-
-      bookings.push({
-        trackId,
-        projectName,
-        email,
-        plan,
-        country,
-        phone,
-        priority,
-        deadline,
-        details,
-        status: 'Saved in this browser — awaiting contact',
-      });
-      localStorage.setItem(bookingStorageKey, JSON.stringify(bookings));
-      bookingMessage.textContent = `Thanks, ${projectName}. Your booking was saved in this browser. Track ID: ${trackId}. Keep this ID to check your request. This request has not been sent to our team.`;
-      bookingForm.reset();
-    } catch {
+    } catch (error) {
       bookingMessage.textContent =
-        'We could not save your booking in this browser. Enable browser storage and try again.';
+        error instanceof Error
+          ? `We could not send your booking: ${error.message}`
+          : 'We could not send your booking. Please try again.';
+    } finally {
+      submitButton.disabled = false;
     }
   });
 }
@@ -386,91 +308,29 @@ if (projectRegistrationForm && projectRegistrationMessage) {
     const photoFile = formData.get('photo-id');
     let photoIdName = '';
     let photoIdData = '';
-
-    if (photoFile instanceof File && photoFile.size > 0) {
-      if (photoFile.size > 1024 * 1024) {
-        projectRegistrationMessage.textContent =
-          'The Photo ID must be smaller than 1 MB so it can be saved in this browser.';
-        return;
-      }
-
-      photoIdName = photoFile.name;
-      photoIdData = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error('Photo ID could not be read.'));
-        reader.readAsDataURL(photoFile);
-      });
-    }
-
-    const trackId = createTrackId();
+    const submitButton = projectRegistrationForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    projectRegistrationMessage.textContent = 'Sending your project registration...';
     try {
-      await submitToFormspree(
-        formData,
-        `New project registration: ${projectName} (${trackId})`,
-        trackId
-      );
-      try {
-        await apiRequest('', {
-          method: 'POST',
-          body: JSON.stringify({
-            trackId,
-            clientName,
-            projectName,
-            projectType,
-            projectRelated,
-            finishingTime,
-            liftTime,
-            email,
-            mobileNumber,
-            whatsappNumber,
-            projectDetails,
-            feedbackMethod,
-            photoIdName,
-            photoIdData,
-            plan: 'Project Registration',
-          }),
+      if (photoFile instanceof File && photoFile.size > 0) {
+        if (photoFile.size > 1024 * 1024) {
+          throw new Error('The Photo ID must be smaller than 1 MB.');
+        }
+
+        photoIdName = photoFile.name;
+        photoIdData = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error('Photo ID could not be read.'));
+          reader.readAsDataURL(photoFile);
         });
-      } catch {
-        projectRegistrationMessage.textContent = `Thanks, ${clientName}. Your project was sent, but online tracking could not be set up. Track ID: ${trackId}.`;
-        projectRegistrationForm.reset();
-        return;
-      }
-      projectRegistrationMessage.textContent = `Thanks, ${clientName}. Your project was submitted successfully. Track ID: ${trackId}.`;
-
-      const feedbackActions = document.getElementById('feedback-actions');
-      if (feedbackActions) {
-        feedbackActions.replaceChildren();
-        const feedbackText = `Project submitted - Track ID: ${trackId}. Project: ${projectName}. Client: ${clientName}.`;
-
-        if (feedbackMethod === 'Email' || feedbackMethod === 'Email and WhatsApp') {
-          const emailLink = document.createElement('a');
-          emailLink.className = 'btn';
-          emailLink.href = `mailto:${email}?subject=${encodeURIComponent(`Project ${trackId}`)}&body=${encodeURIComponent(feedbackText)}`;
-          emailLink.textContent = 'Send feedback by Email';
-          feedbackActions.append(emailLink);
-        }
-        if ((feedbackMethod === 'WhatsApp' || feedbackMethod === 'Email and WhatsApp') && whatsappNumber) {
-          const whatsappLink = document.createElement('a');
-          whatsappLink.className = 'btn';
-          whatsappLink.href = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(feedbackText)}`;
-          whatsappLink.target = '_blank';
-          whatsappLink.rel = 'noopener noreferrer';
-          whatsappLink.textContent = 'Send feedback on WhatsApp';
-          feedbackActions.append(whatsappLink);
-        }
       }
 
-      projectRegistrationForm.reset();
-      return;
-    } catch {
-      // Try the local PHP API, then browser storage, if Formspree is unavailable.
-    }
-
-    try {
       const result = await apiRequest('', {
         method: 'POST',
         body: JSON.stringify({
+          type: 'project-registration',
+          trackId: createTrackId(),
           clientName,
           projectName,
           projectType,
@@ -488,7 +348,8 @@ if (projectRegistrationForm && projectRegistrationMessage) {
         }),
       });
       const trackId = result.record.trackId;
-      projectRegistrationMessage.textContent = `Thanks, ${clientName}. Your project was registered. Track ID: ${trackId}.`;
+      projectRegistrationMessage.textContent =
+        `Thanks, ${clientName}. Your registration was sent to our team. Track ID: ${trackId}.`;
       const feedbackActions = document.getElementById('feedback-actions');
       if (feedbackActions) {
         feedbackActions.replaceChildren();
@@ -513,84 +374,13 @@ if (projectRegistrationForm && projectRegistrationMessage) {
       }
       projectRegistrationForm.reset();
       return;
-    } catch {
-      // Fall back to browser storage for static/offline hosting.
-    }
-
-    try {
-      const bookings = getSavedBookings();
-      let trackId;
-
-      do {
-        trackId = `AW-${Date.now().toString(36).toUpperCase()}-${Math.random()
-          .toString(36)
-          .slice(2, 6)
-          .toUpperCase()}`;
-      } while (bookings.some((booking) => booking.trackId === trackId));
-
-      bookings.push({
-        trackId,
-        projectName,
-        clientName,
-        projectType,
-        projectRelated,
-        finishingTime,
-        liftTime,
-        email,
-        mobileNumber,
-        whatsappNumber,
-        projectDetails,
-        feedbackMethod,
-        photoIdName,
-        photoIdData,
-        plan: 'Project Registration',
-        status: 'Saved in this browser — awaiting contact',
-        createdAt: new Date().toISOString(),
-      });
-      localStorage.setItem(bookingStorageKey, JSON.stringify(bookings));
-      projectRegistrationMessage.textContent = `Thanks, ${clientName}. Your project was registered. Track ID: ${trackId}.`;
-      const feedbackActions = document.getElementById('feedback-actions');
-      if (feedbackActions) {
-        feedbackActions.replaceChildren();
-        const feedbackText = `Project feedback - Track ID: ${trackId}. Project: ${projectName}. Client: ${clientName}.`;
-
-        if (feedbackMethod === 'Email' || feedbackMethod === 'Email and WhatsApp') {
-          const emailLink = document.createElement('a');
-          emailLink.className = 'btn';
-          emailLink.href = `mailto:${email}?subject=${encodeURIComponent(
-            `Project ${trackId}`
-          )}&body=${encodeURIComponent(feedbackText)}`;
-          emailLink.textContent = 'Send feedback by Email';
-          feedbackActions.append(emailLink);
-        }
-
-        if (
-          (feedbackMethod === 'WhatsApp' || feedbackMethod === 'Email and WhatsApp') &&
-          whatsappNumber
-        ) {
-          const whatsappLink = document.createElement('a');
-          whatsappLink.className = 'btn';
-          whatsappLink.href = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
-            feedbackText
-          )}`;
-          whatsappLink.target = '_blank';
-          whatsappLink.rel = 'noopener noreferrer';
-          whatsappLink.textContent = 'Send feedback on WhatsApp';
-          feedbackActions.append(whatsappLink);
-        }
-
-        if (feedbackMethod === 'Photo ID' && photoIdName) {
-          const photoNote = document.createElement('span');
-          photoNote.textContent = `Photo ID saved: ${photoIdName}`;
-          feedbackActions.append(photoNote);
-        }
-      }
-      projectRegistrationForm.reset();
     } catch (error) {
       projectRegistrationMessage.textContent =
         error instanceof Error
-          ? 'We could not save the Photo ID or registration in this browser. Use a smaller photo and try again.'
-          : 'We could not save your registration in this browser. Enable browser storage and try again.';
+          ? `We could not send your registration: ${error.message}`
+          : 'We could not send your registration. Please try again.';
+    } finally {
+      submitButton.disabled = false;
     }
   });
 }
@@ -717,25 +507,21 @@ if (contactForm) {
     event.preventDefault();
 
     const formData = new FormData(contactForm);
-    formData.set('_subject', 'New message from Noman Automation Services');
-    formData.set('_replyto', String(formData.get('email') || ''));
     submitButton.disabled = true;
     submitButton.textContent = 'Sending...';
     contactResult.textContent = '';
 
     try {
-      const response = await fetch(formspreeEndpoint, {
+      await apiRequest('', {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify({
+          type: 'contact',
+          name: String(formData.get('name') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          message: String(formData.get('message') || '').trim(),
+        }),
       });
-      const data = await response.json();
-
-      if (!response.ok || data.ok === false) {
-        throw new Error(data.message || 'Your message could not be sent.');
-      }
-
-      contactResult.textContent = 'Success! Your message has been sent.';
+      contactResult.textContent = 'Success! Your message has been sent to our team.';
       contactForm.reset();
     } catch (error) {
       contactResult.textContent =

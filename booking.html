@@ -66,9 +66,10 @@
             <form
               class="booking-form"
               id="booking-form"
-              action="https://formspree.io/f/mjyrlpqv"
+              action="api.php"
               method="POST"
             >
+              <input type="hidden" name="type" value="booking" />
               <label>
                 Project name
                 <input type="text" name="project-name" required />

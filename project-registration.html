@@ -34,9 +34,10 @@
         <form
           class="registration-form"
           id="project-registration-form"
-          action="https://formspree.io/f/mjyrlpqv"
+          action="api.php"
           method="POST"
         >
+          <input type="hidden" name="type" value="project-registration" />
           <label>
             Client Name
             <input type="text" name="client-name" required autocomplete="name" />
